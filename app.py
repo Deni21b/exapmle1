@@ -1,23 +1,40 @@
 import streamlit as st
 import numpy as np
 from scipy import stats
+import pandas as pd
 
+st.title(" Статистически показатели в Python")
 
 # Данни
 data1 = [4, 1, 7]
 data2 = [4, 2, 4, 3, 2, 2]
 
+st.header(" Данни")
+st.write("Първи набор от данни:", data1)
+st.write("Втори набор от данни:", data2)
 
 # Средна стойност
 mean_val = np.mean(data1)
-st.write("Средна стойност на", data1, "е", mean_val)
-
 
 # Медиана
 median_val = np.median(data1)
-st.write("Медиана на", data1, "е", median_val)
-
 
 # Мода
-mode_val = stats.mode(data2).mode[0]
-st.write("Мода на", data2, "е", mode_val)
+mode_val = stats.mode(data2, keepdims=True).mode[0]
+
+# Таблица с резултати
+results = {
+    "Показател": ["Средна стойност", "Медиана", "Мода"],
+    "Резултат": [mean_val, median_val, mode_val]
+}
+
+df = pd.DataFrame(results)
+
+st.header("2️⃣ Резултати в таблица")
+st.table(df)
+
+# Визуализация на данните
+st.header("3️⃣ Графична визуализация")
+st.bar_chart(data1, use_container_width=True)
+
+st.success(" Готово! Тази програма показва как се изчисляват основните статистически показатели.")
